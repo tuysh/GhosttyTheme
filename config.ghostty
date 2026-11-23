@@ -1,0 +1,93 @@
+# ╭──────────────────────────────────────────────╮
+# │  重音テト × Gruvbox — configuración Ghostty   │
+# ╰──────────────────────────────────────────────╯
+# Recargar en caliente: Ctrl + Shift + ,
+# Fuente de verdad: ~/Proyectos/GhosttyTheme  (./install.sh para aplicar)
+
+# ── Colores ─────────────────────────────────────
+theme = teto-gruvbox
+minimum-contrast = 1.1
+bold-color = bright
+
+# ── Tipografía ──────────────────────────────────
+font-family = JetBrainsMono Nerd Font
+font-size = 12.5
+adjust-cell-height = 12%
+adjust-underline-position = 2
+font-feature = calt
+font-feature = liga
+font-feature = zero
+window-title-font-family = JetBrainsMono Nerd Font
+
+# ── Cursor ──────────────────────────────────────
+cursor-style = bar
+cursor-style-blink = true
+adjust-cursor-thickness = 1
+mouse-hide-while-typing = true
+
+# ── Ventana ─────────────────────────────────────
+window-theme = ghostty
+window-titlebar-background = #1d2021
+window-titlebar-foreground = #ebdbb2
+gtk-titlebar-style = tabs
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+gtk-custom-css = gtk/teto.css
+
+window-width = 120
+window-height = 32
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+window-padding-color = extend
+
+background-opacity = 0.95
+background-blur = true
+
+# ── Splits ──────────────────────────────────────
+split-divider-color = #a92f50
+unfocused-split-opacity = 0.72
+unfocused-split-fill = #1d2021
+
+# ── Búsqueda ────────────────────────────────────
+search-background = #fabd2f
+search-foreground = #1d2021
+search-selected-background = #e84a6f
+search-selected-foreground = #fbf1c7
+
+# ── Shaders ─────────────────────────────────────
+# teto-aura   : resplandor carmesí en una esquina + viñeta suave
+# teto-cursor : estela rosa→carmesí cuando el cursor se mueve
+# Para ahorrar batería, comenta ambas líneas o pon custom-shader-animation = false
+custom-shader = shaders/teto-aura.glsl
+custom-shader = shaders/teto-cursor.glsl
+custom-shader-animation = true
+
+# ── Comportamiento ──────────────────────────────
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
+confirm-close-surface = false
+resize-overlay = after-first
+resize-overlay-position = bottom-right
+shell-integration-features = sudo,title,no-cursor
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = notify
+notify-on-command-finish-after = 15s
+
+# ── Atajos ──────────────────────────────────────
+# Solo letras y flechas: funcionan igual en teclado latinoamericano.
+# Dividir: D = derecha, S = abajo (sur)
+keybind = ctrl+shift+d=new_split:right
+keybind = ctrl+shift+s=new_split:down
+# Moverse entre divisiones (si no hay divisiones, Alt+flecha pasa al shell)
+keybind = performable:alt+arrow_left=goto_split:left
+keybind = performable:alt+arrow_right=goto_split:right
+keybind = performable:alt+arrow_up=goto_split:up
+keybind = performable:alt+arrow_down=goto_split:down
+# Redimensionar la división activa
+keybind = performable:alt+shift+arrow_left=resize_split:left,20
+keybind = performable:alt+shift+arrow_right=resize_split:right,20
+keybind = performable:alt+shift+arrow_up=resize_split:up,20
+keybind = performable:alt+shift+arrow_down=resize_split:down,20
+keybind = ctrl+shift+z=toggle_split_zoom
+keybind = ctrl+shift+x=close_surface

@@ -1,0 +1,88 @@
+/* 重音テト × Gruvbox — cromo GTK de Ghostty (barra de título, pestañas, menús) */
+
+:root {
+  --accent-bg-color: #e84a6f;
+  --accent-fg-color: #1d2021;
+  --accent-color: #f4708e;
+  --window-bg-color: #282828;
+  --window-fg-color: #ebdbb2;
+  --headerbar-bg-color: #1d2021;
+  --headerbar-fg-color: #ebdbb2;
+  --headerbar-backdrop-color: #1d2021;
+  --popover-bg-color: #32302f;
+  --popover-fg-color: #ebdbb2;
+  --dialog-bg-color: #32302f;
+  --dialog-fg-color: #ebdbb2;
+  --card-bg-color: #3c3836;
+  --card-fg-color: #ebdbb2;
+}
+
+/* Línea carmesí→rosa bajo la barra de título */
+headerbar {
+  background-image: linear-gradient(to right, #e84a6f, #f2a6c8 45%, alpha(#f2a6c8, 0) 85%);
+  background-size: 100% 2px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+
+headerbar:backdrop {
+  background-image: linear-gradient(to right, alpha(#a92f50, 0.7), alpha(#a92f50, 0) 70%);
+}
+
+/* Pestañas */
+tabbar tabbox {
+  padding: 3px 4px;
+}
+
+tabbar tab {
+  border-radius: 8px;
+  margin: 1px 2px;
+  color: #a89984;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+tabbar tab:hover {
+  background-color: alpha(#e84a6f, 0.12);
+  color: #ebdbb2;
+}
+
+tabbar tab:selected {
+  background-color: alpha(#e84a6f, 0.22);
+  color: #fbf1c7;
+  box-shadow: inset 0 -2px 0 0 #e84a6f;
+}
+
+tabbar tab:selected label {
+  font-weight: 700;
+}
+
+/* Botones de la barra */
+headerbar button:hover {
+  background-color: alpha(#e84a6f, 0.18);
+}
+
+headerbar button:active,
+headerbar button:checked {
+  background-color: alpha(#e84a6f, 0.32);
+}
+
+/* Menús y paleta de comandos */
+popover > contents {
+  border: 1px solid alpha(#e84a6f, 0.35);
+}
+
+popover modelbutton:hover,
+row:selected {
+  background-color: alpha(#e84a6f, 0.22);
+}
+
+/* Barra de desplazamiento */
+scrollbar slider {
+  background-color: alpha(#e84a6f, 0.55);
+  min-width: 4px;
+}
+
+scrollbar slider:hover {
+  background-color: #e84a6f;
+}
