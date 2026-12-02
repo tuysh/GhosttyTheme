@@ -56,12 +56,14 @@ search-selected-background = #e84a6f
 search-selected-foreground = #fbf1c7
 
 # ── Shaders ─────────────────────────────────────
-# teto-aura   : resplandor carmesí en una esquina + viñeta suave
-# teto-cursor : estela rosa→carmesí cuando el cursor se mueve
-# Para ahorrar batería, comenta ambas líneas o pon custom-shader-animation = false
-custom-shader = shaders/teto-aura.glsl
-custom-shader = shaders/teto-cursor.glsl
+# teto.glsl = aura carmesí en una esquina + estela de cursor rosa→carmesí.
+# Medido en este equipo (1080p, Intel 225U): animado cuesta ~18 % de un núcleo,
+# ~57 % de la GPU integrada y ~1,4 W; sin animación cuesta ~1 %.
+# Por eso power.conf (lo escribe bin/teto-power) cambia a teto-static.glsl
+# sin animación cuando el equipo va con batería. Forzar: teto-power ac|battery|auto
+custom-shader = shaders/teto.glsl
 custom-shader-animation = true
+config-file = ?power.conf
 
 # ── Comportamiento ──────────────────────────────
 copy-on-select = clipboard

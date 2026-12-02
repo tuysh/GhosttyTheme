@@ -1,0 +1,10 @@
+[Unit]
+Description=Teto × Gruvbox: shaders de Ghostty según cargador/batería
+
+[Service]
+ExecStart=%h/.config/ghostty/bin/teto-power watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

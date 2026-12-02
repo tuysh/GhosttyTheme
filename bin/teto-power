@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Ajusta los shaders de Ghostty según la alimentación:
+#   cargador  -> teto.glsl animado (aura que respira + estela de cursor)
+#   batería   -> teto-static.glsl sin animación (aura fija, coste ~1 %)
+#
+# Uso: teto-power [apply|watch|status|ac|battery|auto]
+#   apply    aplica el modo que toque ahora (por defecto)
+#   watch    se queda vigilando el cargador (lo usa el servicio systemd)
+#   ac / battery   fuerza un modo;  auto   vuelve al automático
+set -u
+
+dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+conf="$dir/power.conf"
+force="$dir/power.force"
+
+on_battery() {
+  if [[ -r $force ]]; then [[ $(<"$force") == battery ]]; return; fi
+  local s
+  for s in /sys/class/power_supply/BAT*/status; do
+    [[ -r $s && $(<"$s") == Discharging ]] && return 0
+  done
+  return 1
+}
+
+# SIGUSR2 = recargar configuración. Solo a las ventanas, no a los comandos
+# `ghostty +algo` (a esos la señal los mataría).
+reload() {
+  local pid
+  for pid in $(pgrep -u "$UID" -x ghostty); do
+    tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -q ' +' || kill -USR2 "$pid" 2>/dev/null
+  done
+}
+
+apply() {
+  local want
+  if on_battery; then
+    want=$'# modo batería (generado por teto-power)\ncustom-shader =\ncustom-shader = shaders/teto-static.glsl\ncustom-shader-animation = false'
+  else
+    want='# modo cargador (generado por teto-power): se usa lo definido en config.ghostty'
+  fi
+  if [[ ! -f $conf || "$(<"$conf")" != "$want" ]]; then
+    printf '%s\n' "$want" > "$conf"
+    reload
+  fi
+  return 0
+}
+
+case "${1:-apply}" in
+  apply)   apply ;;
+  status)  on_battery && echo "batería: shaders estáticos" || echo "cargador: shaders animados" ;;
+  ac|battery) echo "$1" > "$force"; apply ;;
+  auto)    rm -f "$force"; apply ;;
+  watch)
+    apply
+    udevadm monitor --udev --subsystem-match=power_supply | while read -r _; do
+      apply
+    done
+    ;;
+  *) echo "uso: teto-power [apply|watch|status|ac|battery|auto]" >&2; exit 2 ;;
+esac
